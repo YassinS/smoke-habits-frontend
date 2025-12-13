@@ -1,9 +1,12 @@
 <script lang="ts">
 	import Card from '$lib/components/Card.svelte';
-	import { apiGet, type CigaretteLog } from '$lib/api';
+	import CigaretteSpacing from '$lib/components/CigaretteSpacing.svelte';
+	import { apiGet, fetchActiveGoal, type CigaretteLog, type ReductionGoal } from '$lib/api';
 	import { onMount, onDestroy } from 'svelte';
 
 	export let cigarettes: CigaretteLog[] = [];
+
+	let activeGoal: ReductionGoal | null = null;
 
 	let avgCraving: number | null = null;
 	let movingAvgCraving: number | null = null;
@@ -135,15 +138,17 @@
 		const ticket = ++fetchTicket;
 		loading = true;
 		try {
-			const [avg, weeklyData, dailyData] = await Promise.all([
+			const [avg, weeklyData, dailyData, goal] = await Promise.all([
 				apiGet('/analytics/avg-craving'),
 				apiGet('/analytics/weekly'),
-				apiGet('/analytics/daily')
+				apiGet('/analytics/daily'),
+				fetchActiveGoal().catch(() => null)
 			]);
 			if (ticket === fetchTicket) {
 				avgCraving = safeAvg(avg);
 				weekly = Array.isArray(weeklyData) ? weeklyData : [];
 				daily = Array.isArray(dailyData) ? dailyData : [];
+				activeGoal = goal;
 
 				// Extract moving average and trends from latest daily data
 				if (daily.length > 0) {
@@ -200,6 +205,12 @@
 					{timeSince}
 				</div>
 			</div>
+			{#if activeGoal}
+				<div class="text-xs text-emerald-100/70">
+					Target: <span class="font-semibold text-emerald-100">{activeGoal.currentDayLimit}</span> cigarettes
+					today
+				</div>
+			{/if}
 			<div
 				class="rounded-full border border-emerald-300/40 bg-emerald-500/15 px-4 py-2 text-sm font-medium text-emerald-100 shadow-inner"
 			>
@@ -285,3 +296,10 @@
 		{/if}
 	</Card>
 </div>
+
+{#if activeGoal}
+	<div class="mt-4">
+		<p class="mb-2 text-sm font-medium text-gray-400">Your Spacing Goal</p>
+		<CigaretteSpacing value={activeGoal.currentDayLimit} label="Target" />
+	</div>
+{/if}

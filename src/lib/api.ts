@@ -80,6 +80,7 @@ export type ReductionGoal = {
 export type CreateReductionGoalRequest = {
 	targetCigarettesPerDay: number;
 	durationInDays: number;
+	customStartingCigarettesPerDay?: number;
 	strategy?: ReductionStrategy;
 };
 

@@ -98,9 +98,19 @@
 			loading = false;
 		}
 	}
+
+	function handleKeyDown(e: KeyboardEvent) {
+		if (e.key === 'Enter' && canSubmit() && !loading) {
+			e.preventDefault();
+			submit();
+		}
+	}
 </script>
 
-<div class="mx-auto mt-8 max-w-md rounded bg-white/5 p-6 backdrop-blur">
+<form
+	class="mx-auto mt-8 max-w-md rounded bg-white/5 p-6 backdrop-blur"
+	on:submit|preventDefault={submit}
+>
 	<h2 class="mb-4 text-2xl">{mode === 'login' ? 'Sign in' : 'Create account'}</h2>
 	<div class="space-y-3">
 		<div>
@@ -110,6 +120,7 @@
 				bind:value={email}
 				on:blur={validateEmail_}
 				on:input={() => (emailError = null)}
+				on:keydown={handleKeyDown}
 				type="email"
 			/>
 			{#if emailError}
@@ -123,6 +134,7 @@
 				bind:value={password}
 				on:blur={validatePassword_}
 				on:input={() => (passwordError = null)}
+				on:keydown={handleKeyDown}
 				type="password"
 			/>
 			{#if passwordError}
@@ -163,17 +175,18 @@
 		{/if}
 		<div class="flex gap-2">
 			<button
+				type="submit"
 				class="rounded bg-indigo-600 px-4 py-2 disabled:cursor-not-allowed disabled:opacity-50"
-				on:click={submit}
 				disabled={loading || !canSubmit()}
 			>
 				{loading ? '...' : mode === 'login' ? 'Sign in' : 'Register'}
 			</button>
 			<button
+				type="button"
 				class="text-sm underline"
 				on:click={() => (mode = mode === 'login' ? 'register' : 'login')}
 				>{mode === 'login' ? 'Create account' : 'Have an account? Sign in'}</button
 			>
 		</div>
 	</div>
-</div>
+</form>
