@@ -251,7 +251,7 @@
 
 	<Card className="p-4">
 		<div class="flex items-center justify-between">
-			<div class="text-sm text-gray-300">Moving avg craving</div>
+			<div class="text-sm text-gray-300">Moving average craving</div>
 			{#if cravingTrend === 'UP'}
 				<span class="text-red-400" title="Trending up">↗</span>
 			{:else if cravingTrend === 'DOWN'}
