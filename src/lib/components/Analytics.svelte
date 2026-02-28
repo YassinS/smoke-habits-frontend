@@ -297,7 +297,7 @@
 						<div class="text-sm font-semibold text-white">{totalCigs}</div>
 					</div>
 					<div class="rounded border border-white/10 bg-white/5 p-2">
-						<div class="text-gray-500">Avg/week</div>
+						<div class="text-gray-500">Average per week</div>
 						<div class="text-sm font-semibold text-white">{avgPerWeek}</div>
 					</div>
 					<div class="rounded border border-white/10 bg-white/5 p-2">
@@ -347,7 +347,7 @@
 						</div>
 						<div class="mt-1 text-lg font-semibold text-emerald-200">{totalFor(m)}</div>
 						<div class="text-xs text-gray-300">
-							avg craving {safeNumber((m as Record<string, unknown>).avgCraving).toFixed(2)}
+							Average craving {safeNumber((m as Record<string, unknown>).avgCraving).toFixed(2)}
 						</div>
 					</div>
 				{/each}
@@ -362,7 +362,7 @@
 		{:else if error}
 			<div class="mt-2 text-sm text-red-300">{error}</div>
 		{:else if !latestDaily.length}
-			<div class="mt-2 text-sm text-gray-300">No daily stats returned yet.</div>
+			<div class="mt-2 text-sm text-gray-300">No daily statistics returned yet.</div>
 		{:else}
 			<div class="mt-3 grid grid-cols-1 gap-2 md:grid-cols-2">
 				{#each latestDaily as dayStat, i (i)}
@@ -383,7 +383,7 @@
 							<span>{totalFor(dayStat)}</span>
 						</div>
 						<div class="flex justify-between text-sm text-gray-300">
-							<span>Moving avg</span>
+							<span>Moving average</span>
 							<span
 								>{safeNumber((dayStat as Record<string, unknown>).movingAvgCount).toFixed(1)}</span
 							>

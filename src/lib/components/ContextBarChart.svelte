@@ -95,7 +95,7 @@
 								afterLabel: (context) => {
 									const idx = context.dataIndex;
 									const avgCraving = cravings[idx] ?? 0;
-									return `Avg craving: ${avgCraving.toFixed(1)}`;
+									return `Average craving: ${avgCraving.toFixed(1)}`;
 								}
 							}
 						}

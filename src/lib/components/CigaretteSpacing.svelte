@@ -19,11 +19,12 @@
 			const hours = Math.floor(minutes / 60);
 			const mins = Math.round(minutes % 60);
 			if (mins === 0) {
-				return `${hours}h`;
+				return `${hours} ${hours === 1 ? 'hour' : 'hours'}`;
 			}
-			return `${hours}h ${mins}m`;
+			return `${hours} ${hours === 1 ? 'hour' : 'hours'} ${mins} ${mins === 1 ? 'minute' : 'minutes'}`;
 		}
-		return `${Math.round(minutes)}m`;
+		const rounded = Math.round(minutes);
+		return `${rounded} ${rounded === 1 ? 'minute' : 'minutes'}`;
 	}
 </script>
 

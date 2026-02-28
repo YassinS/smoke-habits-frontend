@@ -51,11 +51,11 @@
   }
 
   function formatDuration(minutes: number) {
-    if (minutes < 60) return `${minutes} min`;
+    if (minutes < 60) return `${minutes} ${minutes === 1 ? 'minute' : 'minutes'}`;
     const hrs = Math.floor(minutes / 60);
     const mins = minutes % 60;
-    if (mins === 0) return `${hrs} hr`;
-    return `${hrs} hr ${mins} min`;
+    if (mins === 0) return `${hrs} ${hrs === 1 ? 'hour' : 'hours'}`;
+    return `${hrs} ${hrs === 1 ? 'hour' : 'hours'} ${mins} ${mins === 1 ? 'minute' : 'minutes'}`;
   }
 
   function describeTimeOfDay(date: Date) {
@@ -212,7 +212,7 @@
               <div class="pointer-events-none absolute bottom-1.5 hidden rounded bg-neutral-900/90 px-2 py-1 text-[11px] text-emerald-200 shadow-lg group-hover:block">
                 <div class="font-medium">{slot.count} {slot.count === 1 ? 'cigarette' : 'cigarettes'}</div>
                 {#if slot.avgCraving !== null}
-                  <div class="text-[10px] text-gray-400">Avg craving {slot.avgCraving.toFixed(1)}</div>
+                  <div class="text-[10px] text-gray-400">Average craving {slot.avgCraving.toFixed(1)}</div>
                 {/if}
               </div>
             {/if}
